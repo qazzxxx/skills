@@ -1,0 +1,3 @@
+interface:
+  display_name: "支付宝批量付款"
+  short_description: "代付登记表一键转支付宝批量付款模板"
