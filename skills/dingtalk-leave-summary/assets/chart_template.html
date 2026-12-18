@@ -1,0 +1,58 @@
+<!-- 休班审批柱状图模板：柱顶直接显示数字、X 轴为「MM-DD 周X」、禁用悬浮提示 -->
+<!-- 模板自带示例数据，可直接独立打开预览；使用时替换下方 labels / data / colors 三处，配色规则见 SKILL.md -->
+<div style="position: relative; width: 100%; height: 280px;">
+  <canvas id="leaveChart" role="img" aria-label="每天休班人数柱状图，柱顶直接标注人数">每天休班人数柱状图</canvas>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+<script>
+  Chart.register(ChartDataLabels);
+
+  // ── 仅需替换以下三处数据（保持等长、同序） ──────────────────────────
+  // labels: 每天一项，格式「MM-DD 周X」
+  const labels = ['11-23 周一', '11-24 周二', '11-25 周三', '11-27 周五', '11-28 周六', '11-29 周日'];
+  // data: 对应每天休班人数（按日期升序）
+  const data = [2, 1, 1, 1, 3, 6];
+  // colors: 普通日 #1D9E75 / 次高峰 #EF9F27 / 峰值日 #A32D2D
+  const colors = ['#1D9E75', '#1D9E75', '#1D9E75', '#1D9E75', '#EF9F27', '#A32D2D'];
+  // ───────────────────────────────────────────────────────────────────
+
+  const peak = Math.max.apply(null, data);
+
+  new Chart(document.getElementById('leaveChart'), {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: '休班人数',
+        data: data,
+        backgroundColor: colors,
+        borderRadius: 4,
+        maxBarThickness: 56
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      layout: { padding: { top: 20 } },
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false },
+        datalabels: {
+          anchor: 'end',
+          align: 'top',
+          offset: 4,
+          color: function(ctx) {
+            return ctx.dataset.data[ctx.dataIndex] === peak ? '#A32D2D' : '#5F5E5A';
+          },
+          font: { weight: 'bold', size: 13 },
+          formatter: function(v) { return v + ' 人'; }
+        }
+      },
+      scales: {
+        x: { ticks: { autoSkip: false, maxRotation: 0, color: '#5F5E5A' }, grid: { display: false } },
+        y: { beginAtZero: true, suggestedMax: peak + 1, ticks: { stepSize: 1, color: '#5F5E5A' }, grid: { color: 'rgba(136,135,128,0.2)' } }
+      }
+    }
+  });
+</script>

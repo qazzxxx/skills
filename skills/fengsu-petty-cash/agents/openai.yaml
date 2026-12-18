@@ -1,0 +1,3 @@
+interface:
+  display_name: "风速备用金"
+  short_description: "按人员金额生成财务打款模板"
